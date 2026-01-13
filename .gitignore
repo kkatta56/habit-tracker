@@ -1,0 +1,23 @@
+# Dependencies - these get reinstalled from package.json
+node_modules
+
+# Build output - generated when you run 'npm run build'
+dist
+
+# Local environment files - may contain secrets
+.env
+.env.local
+.env.*.local
+
+# Editor directories
+.vscode
+.idea
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
