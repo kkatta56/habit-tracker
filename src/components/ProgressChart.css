@@ -1,0 +1,33 @@
+.progress-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.chart-container {
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.chart-container h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1rem;
+}
+
+.chart-wrapper {
+  height: 250px;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .progress-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrapper {
+    height: 200px;
+  }
+}

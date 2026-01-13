@@ -1,0 +1,116 @@
+.calendar-heatmap {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.calendar-heatmap h3 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.heatmap-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.month-labels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 14px;
+  gap: 3px;
+  margin-left: 35px;
+  margin-bottom: 5px;
+}
+
+.month-label {
+  font-size: 11px;
+  color: #666;
+}
+
+.day-labels {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 10px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.heatmap-grid {
+  display: flex;
+  gap: 3px;
+  margin-left: 35px;
+}
+
+.heatmap-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.heatmap-day {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #ebedf0;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.heatmap-day:hover:not(.empty) {
+  transform: scale(1.2);
+}
+
+.heatmap-day.empty {
+  background: transparent;
+}
+
+/* Color levels - inspired by GitHub's contribution graph */
+.heatmap-day.level-0 {
+  background: #ebedf0;
+}
+
+.heatmap-day.level-1 {
+  background: #9be9a8;
+}
+
+.heatmap-day.level-2 {
+  background: #40c463;
+}
+
+.heatmap-day.level-3 {
+  background: #30a14e;
+}
+
+.heatmap-day.level-4 {
+  background: #216e39;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: flex-end;
+  margin-top: 15px;
+  font-size: 11px;
+  color: #666;
+}
+
+.legend-squares {
+  display: flex;
+  gap: 3px;
+}
+
+.legend-squares .heatmap-day {
+  cursor: default;
+}
+
+.legend-squares .heatmap-day:hover {
+  transform: none;
+}

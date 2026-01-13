@@ -1,10 +1,14 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import CalendarHeatmap from './components/CalendarHeatmap'
+import ProgressChart from './components/ProgressChart'
 
 function App() {
   // State for storing habits - starts empty, loads from localStorage
   const [habits, setHabits] = useState([])
   const [newHabitName, setNewHabitName] = useState('')
+  // State for filtering visualizations by habit
+  const [selectedHabitId, setSelectedHabitId] = useState(null)
 
   // Load habits from localStorage when app starts
   useEffect(() => {
@@ -56,6 +60,10 @@ function App() {
   const deleteHabit = (habitId) => {
     if (window.confirm('Are you sure you want to delete this habit?')) {
       setHabits(habits.filter(habit => habit.id !== habitId))
+      // Clear selection if deleted habit was selected
+      if (selectedHabitId === habitId) {
+        setSelectedHabitId(null)
+      }
     }
   }
 
@@ -150,6 +158,31 @@ function App() {
             ))
           )}
         </div>
+
+        {/* Visualizations section - only show if there are habits */}
+        {habits.length > 0 && (
+          <div className="visualizations">
+            <div className="viz-header">
+              <h2>Progress Visualizations</h2>
+              {/* Filter dropdown to view specific habit or all */}
+              <select
+                value={selectedHabitId || ''}
+                onChange={(e) => setSelectedHabitId(e.target.value ? Number(e.target.value) : null)}
+                className="habit-filter"
+              >
+                <option value="">All Habits</option>
+                {habits.map(habit => (
+                  <option key={habit.id} value={habit.id}>
+                    {habit.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <CalendarHeatmap habits={habits} selectedHabitId={selectedHabitId} />
+            <ProgressChart habits={habits} selectedHabitId={selectedHabitId} />
+          </div>
+        )}
       </main>
     </div>
   )
